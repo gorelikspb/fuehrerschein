@@ -137,8 +137,9 @@ const I18N = {
     timeResetConfirm: "Gespeicherte Lernzeit löschen?",
     accountTitle: "Fortschritt auf anderen Geräten",
     accountHint:
-      "Nur Name und Passwort — keine E-Mail. Passwort merken: zurücksetzen geht nicht.",
+      "Name, E-Mail und Passwort sichern deinen Fortschritt geräteübergreifend.",
     accountUser: "Name",
+    accountEmail: "E-Mail",
     accountPassword: "Passwort",
     accountRegister: "Konto anlegen",
     accountLogin: "Anmelden",
@@ -157,9 +158,9 @@ const I18N = {
     accountErrFail: "Konto-Dienst gerade nicht erreichbar.",
     savePromptTitle: "Fortschritt sichern?",
     savePromptExam:
-      "Die Probeklausur bleibt nur in diesem Browser. Name und Passwort reichen — keine E-Mail, keine Werbung.",
+      "Die Probeklausur bleibt nur in diesem Browser. Mit Name, E-Mail und Passwort speicherst du deinen Stand dauerhaft.",
     savePromptStudy:
-      "Deine Antworten sind nur auf diesem Gerät. Mit Name und Passwort bleiben sie, wenn du das Handy wechselst.",
+      "Deine Antworten sind nur auf diesem Gerät. Mit Name, E-Mail und Passwort bleiben sie, wenn du das Handy wechselst.",
     savePromptOpen: "Jetzt sichern",
     savePromptLater: "Nicht jetzt",
     digestTitle: "Fragen per E-Mail?",
@@ -386,8 +387,9 @@ const I18N = {
     timeResetConfirm: "Удалить сохранённое время обучения?",
     accountTitle: "Прогресс на других устройствах",
     accountHint:
-      "Только имя и пароль — почта не нужна. Пароль запомните: восстановить нельзя.",
+      "Сохраните прогресс с помощью имени, E-Mail и пароля, чтобы не потерять его на другом устройстве.",
     accountUser: "Имя",
+    accountEmail: "E-Mail",
     accountPassword: "Пароль",
     accountRegister: "Создать аккаунт",
     accountLogin: "Войти",
@@ -406,9 +408,9 @@ const I18N = {
     accountErrFail: "Сервис аккаунтов сейчас недоступен.",
     savePromptTitle: "Сохранить прогресс?",
     savePromptExam:
-      "Этот экзамен останется только в этом браузере. Достаточно имени и пароля — без почты и без рассылки.",
+      "Этот экзамен останется только в этом браузере. Имя, E-Mail и пароль сохранят прогресс между устройствами.",
     savePromptStudy:
-      "Ответы сейчас только на этом устройстве. Имя и пароль сохранят их, если смените телефон.",
+      "Ответы сейчас только на этом устройстве. Сохраните их с помощью имени, E-Mail и пароля.",
     savePromptOpen: "Сохранить",
     savePromptLater: "Не сейчас",
     digestTitle: "Подборка на почту?",

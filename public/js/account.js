@@ -146,6 +146,7 @@ function renderAccountPanel() {
   const title = document.getElementById("account-title");
   const hint = document.getElementById("account-hint");
   const userLabel = document.getElementById("account-user-label");
+  const emailLabel = document.getElementById("account-email-label");
   const passwordLabel = document.getElementById("account-password-label");
   const loginBtn = document.getElementById("account-login-btn");
   const registerBtn = document.getElementById("account-register-btn");
@@ -155,6 +156,7 @@ function renderAccountPanel() {
   if (title) title.textContent = t("accountTitle");
   if (hint) hint.textContent = t("accountHint");
   if (userLabel) userLabel.textContent = t("accountUser");
+  if (emailLabel) emailLabel.textContent = t("accountEmail");
   if (passwordLabel) passwordLabel.textContent = t("accountPassword");
   if (loginBtn) loginBtn.textContent = t("accountLogin");
   if (registerBtn) registerBtn.textContent = t("accountRegister");
@@ -212,10 +214,12 @@ async function finishAuth(data, { created }) {
 
 async function submitAccount(action, prefix = "account") {
   const userInput = document.getElementById(`${prefix}-user`);
+  const emailInput = document.getElementById(`${prefix}-email`);
   const passwordInput = document.getElementById(`${prefix}-password`);
   const loginBtn = document.getElementById(`${prefix}-login-btn`);
   const registerBtn = document.getElementById(`${prefix}-register-btn`);
   const user = userInput ? userInput.value.trim() : "";
+  const email = emailInput ? emailInput.value.trim() : "";
   const password = passwordInput ? passwordInput.value : "";
   setAccountStatus("", false, prefix);
   if (loginBtn) loginBtn.disabled = true;
@@ -224,6 +228,7 @@ async function submitAccount(action, prefix = "account") {
     const data = await accountRequest({
       action,
       user,
+      email,
       password,
       keys: buildProgressBackup().keys,
     });
@@ -288,6 +293,7 @@ function fillSavePromptCopy(el, reason) {
   const openBtn = el.querySelector("[data-save-open]");
   const laterBtn = el.querySelector("[data-save-later]");
   const userLabel = el.querySelector("[data-save-user-label]");
+  const emailLabel = el.querySelector("[data-save-email-label]");
   const passwordLabel = el.querySelector("[data-save-password-label]");
   const loginBtn = document.getElementById("save-prompt-login-btn");
   const registerBtn = document.getElementById("save-prompt-register-btn");
@@ -298,6 +304,7 @@ function fillSavePromptCopy(el, reason) {
   if (openBtn) openBtn.textContent = t("savePromptOpen");
   if (laterBtn) laterBtn.textContent = t("savePromptLater");
   if (userLabel) userLabel.textContent = t("accountUser");
+  if (emailLabel) emailLabel.textContent = t("accountEmail");
   if (passwordLabel) passwordLabel.textContent = t("accountPassword");
   if (loginBtn) loginBtn.textContent = t("accountLogin");
   if (registerBtn) registerBtn.textContent = t("accountRegister");
@@ -349,6 +356,10 @@ function showSaveProgressPrompt(reason) {
         <label class="account-field">
           <span data-save-user-label></span>
           <input id="save-prompt-user" name="user" autocomplete="username" maxlength="24" required>
+        </label>
+        <label class="account-field">
+          <span data-save-email-label></span>
+          <input id="save-prompt-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@example.com">
         </label>
         <label class="account-field">
           <span data-save-password-label></span>

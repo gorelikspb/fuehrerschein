@@ -1,4 +1,5 @@
 const USER_RE = /^[^\s\\/<>"'`%]{3,24}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ALLOWED_KEYS = [
   "fuehrershein-progress",
   "fuehrershein-viewed",
@@ -174,6 +175,8 @@ export async function onRequest(context) {
       return json({ ok: false, error: "limit" }, 429);
     }
     const name = normalizeUser(body.user);
+    const rawEmail = String(body.email || "").trim().toLowerCase();
+    const email = rawEmail && rawEmail.length <= 120 && EMAIL_RE.test(rawEmail) ? rawEmail : "";
     const password = String(body.password || "");
     if (name.length < 3 || password.length < 4) {
       return json({ ok: false, error: "short" }, 400);
@@ -189,12 +192,20 @@ export async function onRequest(context) {
       const record = {
         v: 1,
         name,
+        email: email || undefined,
         salt: bytesToB64(salt),
         hash: await hashPassword(password, salt),
         keys: sanitizeKeys(body.keys),
         updatedAt: new Date().toISOString(),
       };
       await writeUser(kv, name, record);
+      if (email) {
+        await kv.put(
+          `email:${email}`,
+          JSON.stringify({ user: name, at: record.updatedAt })
+        );
+        await bumpStat(kv, "stats:email");
+      }
       const token = await makeSession(kv, name);
       await bumpStat(kv, "stats:register");
       if (keysHaveData(record.keys)) await markAccountUsed(kv, name.toLowerCase());
@@ -209,9 +220,22 @@ export async function onRequest(context) {
     if (!timingEqual(hash, record.hash)) {
       return json({ ok: false, error: "bad" }, 401);
     }
+    let dirty = false;
+    if (email && !record.email) {
+      record.email = email;
+      dirty = true;
+      await kv.put(
+        `email:${email}`,
+        JSON.stringify({ user: record.name || name, at: new Date().toISOString() })
+      );
+      await bumpStat(kv, "stats:email");
+    }
     const incoming = sanitizeKeys(body.keys);
     if (!keysHaveData(record.keys || {}) && keysHaveData(incoming)) {
       record.keys = incoming;
+      dirty = true;
+    }
+    if (dirty) {
       record.updatedAt = new Date().toISOString();
       await writeUser(kv, name, record);
     }
