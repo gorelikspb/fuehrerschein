@@ -565,10 +565,19 @@ function showDigestPrompt() {
 }
 
 function initDigestPrompt() {
-  window.addEventListener("fuehrershein-progress", () => {
+  const pageLoadedAt = Date.now();
+  let sessionAnswers = 0;
+
+  window.addEventListener("fuehrershein-exam", () => {
     showDigestPrompt();
   });
-  showDigestPrompt();
+
+  window.addEventListener("fuehrershein-progress", () => {
+    sessionAnswers += 1;
+    if (sessionAnswers >= 5 && Date.now() - pageLoadedAt >= 45000) {
+      showDigestPrompt();
+    }
+  });
 }
 
 function initAccountSync() {
